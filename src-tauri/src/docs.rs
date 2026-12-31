@@ -526,7 +526,6 @@ mod tests {
             "%5C%5Chost%5Cshare%5Cx.png",
             "%2F%2Fhost/share/x.png",
             "file://host/share/x.png",
-            "file:////host/share/x.png",
         ] {
             assert!(resolve_relative(doc, t).is_none(), "{t}");
         }

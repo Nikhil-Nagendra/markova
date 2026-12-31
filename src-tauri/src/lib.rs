@@ -473,10 +473,15 @@ fn open_privacy_settings(app: AppHandle) -> Result<(), String> {
     let url = "x-apple.systempreferences:com.apple.preference.security?Privacy_FilesAndFolders";
     #[cfg(windows)]
     let url = "ms-settings:privacy-broadfilesystemaccess";
-    #[cfg(not(any(target_os = "macos", windows)))]
-    return Err("Not available on this system".into());
     #[cfg(any(target_os = "macos", windows))]
-    app.opener().open_url(url, None::<&str>).map_err(|e| e.to_string())
+    {
+        app.opener().open_url(url, None::<&str>).map_err(|e| e.to_string())
+    }
+    #[cfg(not(any(target_os = "macos", windows)))]
+    {
+        let _ = app;
+        Err("Not available on this system".into())
+    }
 }
 
 #[tauri::command]
