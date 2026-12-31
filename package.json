@@ -1,7 +1,7 @@
 {
   "name": "markova",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "A calm, beautiful, fully local Markdown reader for macOS and Windows.",
   "license": "MIT",
   "type": "module",
