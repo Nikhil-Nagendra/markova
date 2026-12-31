@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSDownloadsFolderUsageDescription</key>
+  <string>Markova opens the Markdown files you choose from Downloads. Nothing leaves your computer.</string>
+  <key>NSDesktopFolderUsageDescription</key>
+  <string>Markova opens the Markdown files you choose from your Desktop. Nothing leaves your computer.</string>
+  <key>NSDocumentsFolderUsageDescription</key>
+  <string>Markova opens the Markdown files you choose from Documents. Nothing leaves your computer.</string>
+  <key>NSRemovableVolumesUsageDescription</key>
+  <string>Markova opens the Markdown files you choose from external drives. Nothing leaves your computer.</string>
+  <key>NSNetworkVolumesUsageDescription</key>
+  <string>Markova opens the Markdown files you choose from network drives. Nothing leaves your computer.</string>
+</dict>
+</plist>

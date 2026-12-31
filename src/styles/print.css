@@ -1,0 +1,119 @@
+/* PDF and paper: only the document, in the Paper theme, with clean page breaks. */
+@page {
+  margin: 20mm 18mm 22mm;
+}
+
+@media print {
+  :root,
+  [data-theme] {
+    --bg: #ffffff;
+    --page: #ffffff;
+    --text: #1a1714;
+    --text-2: #4d463d;
+    --muted: #6f675c;
+    --line: rgb(0 0 0 / 0.1);
+    --line-strong: rgb(0 0 0 / 0.18);
+    --code-bg: #f6f3ee;
+    --accent: #a63c18;
+    color-scheme: light;
+    --hl-keyword: #b3261e;
+    --hl-string: #1d5f8a;
+    --hl-number: #8a4b08;
+    --hl-fn: #6f3fb0;
+    --hl-type: #93580a;
+    --hl-comment: #6f675c;
+    --hl-tag: #2c6e3f;
+    --hl-attr: #1d5f8a;
+  }
+  html,
+  body,
+  #root,
+  .app,
+  .doc,
+  .workspace,
+  .reader,
+  .reader-scroll {
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+    background: #fff !important;
+    padding: 0 !important;
+  }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .topbar,
+  .outline,
+  .rail,
+  .edit-pane,
+  .findbar,
+  .speech-bar,
+  .banner,
+  .toasts,
+  .linkpeek,
+  .floating-tabs,
+  .home,
+  .overlay,
+  .busy,
+  .codeblock-copy,
+  .reader-end,
+  .backlinks,
+  .props-toggle svg {
+    display: none !important;
+  }
+  .prose {
+    max-width: none !important;
+    font-size: 11.5pt !important;
+    line-height: 1.55 !important;
+    color: var(--text);
+    orphans: 3;
+    widows: 3;
+  }
+  .prose.focus-on > * {
+    opacity: 1 !important;
+  }
+  .prose h1,
+  .prose h2,
+  .prose h3,
+  .prose h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .prose h1 {
+    font-size: 24pt;
+  }
+  .prose h2 {
+    font-size: 17pt;
+  }
+  .prose h3 {
+    font-size: 13.5pt;
+  }
+  .codeblock,
+  .table-wrap,
+  .diagram,
+  .prose img,
+  .prose aside.callout,
+  .prose blockquote,
+  .katex-display,
+  .props {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .codeblock pre,
+  .prose pre {
+    white-space: pre-wrap;
+    overflow: visible;
+    font-size: 9pt;
+  }
+  .table-wrap {
+    overflow: visible;
+  }
+  .prose a {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  .img-blocked .link-btn {
+    display: none;
+  }
+}
