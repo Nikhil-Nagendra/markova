@@ -6,7 +6,7 @@ Download only from this repository's [Releases page](https://github.com/Nikhil-N
 
 ## macOS
 
-1. Open the `.dmg` and drag **Markova** into **Applications**.
+1. Open the `.dmg`, click **Agree** on the MIT license, then drag **Markova** into **Applications**.
 2. Open Markova. macOS blocks it. Click **Done**, not Move to Trash.
 
    ![macOS blocked dialog: click Done](img/mac-1-blocked.svg)
