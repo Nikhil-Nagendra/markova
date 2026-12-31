@@ -108,7 +108,7 @@ src-tauri/
 ## Credits
 
 - Built with [Tauri](https://tauri.app), [React](https://react.dev), [unified/remark/rehype](https://unifiedjs.com), [CodeMirror](https://codemirror.net), [KaTeX](https://katex.org), [MathJax](https://www.mathjax.org) (equations in Word export), [Mermaid](https://mermaid.js.org), [highlight.js](https://highlightjs.org) and [docx](https://docx.js.org).
-- Typefaces: Newsreader, Instrument Sans, JetBrains Mono and Caveat (the name), all under the SIL Open Font License and bundled with the app.
+- Typefaces: Newsreader, Instrument Sans, JetBrains Mono and Fraunces (the name), all under the SIL Open Font License and bundled with the app.
 - Design direction follows [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0) and [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT).
 - The reading rail is adapted from [React Bits](https://reactbits.dev) "ChapterRail" by David Haz, under MIT + Commons Clause (see `src/vendor/react-bits/LICENSE.md`). That license allows using the component inside an application like this one, but not selling or redistributing the component on its own.
 

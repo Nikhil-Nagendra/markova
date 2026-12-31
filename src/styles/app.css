@@ -240,11 +240,13 @@ kbd {
 .is-mac .side-top {
   height: 44px;
 }
-/* The name is handwritten, in Caveat (SIL OFL), like a note in a book's margin. */
+/* The name is set in Fraunces Italic (SIL OFL). */
 .brand span {
-  font-family: "Caveat Variable", var(--font-ui);
-  font-weight: 600;
-  font-size: 32px;
+  font-family: "Fraunces Variable", var(--font-ui);
+  font-style: italic;
+  font-weight: 500;
+  font-variation-settings: "opsz" 72;
+  font-size: 28px;
   line-height: 1;
   letter-spacing: 0.005em;
   color: var(--text);

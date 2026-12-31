@@ -1,7 +1,7 @@
 {
   "name": "markova",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A calm, beautiful, fully local Markdown reader for macOS and Windows.",
   "license": "MIT",
   "type": "module",
@@ -23,7 +23,7 @@
     "@codemirror/search": "^6.7.3",
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.5",
-    "@fontsource-variable/caveat": "^6.0.1",
+    "@fontsource-variable/fraunces": "^6.0.3",
     "@fontsource-variable/instrument-sans": "^6.0.0",
     "@fontsource-variable/jetbrains-mono": "^6.0.1",
     "@fontsource-variable/newsreader": "^6.0.2",
