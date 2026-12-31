@@ -6,10 +6,11 @@ Download only from this repository's [Releases page](https://github.com/Nikhil-N
 
 ## macOS
 
-With [Homebrew](https://brew.sh), run this, then start from step 2:
+With [Homebrew](https://brew.sh), run these two commands, then start from step 2:
 
 ```sh
-brew install --cask nikhil-nagendra/tap/markova
+brew tap nikhil-nagendra/markova https://github.com/Nikhil-Nagendra/markova
+brew install --cask nikhil-nagendra/markova/markova
 ```
 
 To update later: `brew upgrade --cask markova`.

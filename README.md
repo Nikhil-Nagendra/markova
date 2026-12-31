@@ -19,7 +19,8 @@ macOS and Windows. Works offline: no accounts, no analytics, no network code.
 **macOS with [Homebrew](https://brew.sh)**
 
 ```sh
-brew install --cask nikhil-nagendra/tap/markova
+brew tap nikhil-nagendra/markova https://github.com/Nikhil-Nagendra/markova
+brew install --cask nikhil-nagendra/markova/markova
 ```
 
 **macOS or Windows, by hand:** get the `.dmg`, `.exe` or `.msi` from the [latest release](https://github.com/Nikhil-Nagendra/markova/releases/latest).
