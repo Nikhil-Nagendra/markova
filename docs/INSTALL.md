@@ -6,6 +6,14 @@ Download only from this repository's [Releases page](https://github.com/Nikhil-N
 
 ## macOS
 
+With [Homebrew](https://brew.sh), run this, then start from step 2:
+
+```sh
+brew install --cask nikhil-nagendra/tap/markova
+```
+
+To update later: `brew upgrade --cask markova`.
+
 1. Open the `.dmg`, click **Agree** on the MIT license, then drag **Markova** into **Applications**.
 2. Open Markova. macOS blocks it. Click **Done**, not Move to Trash.
 

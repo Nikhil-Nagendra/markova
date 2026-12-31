@@ -1,13 +1,41 @@
+<div align="center">
+
 # Markova
 
-Made by **Nikhil**.
+**A calm, book-like reader for your Markdown files.**<br>
+macOS and Windows. Works offline: no accounts, no analytics, no network code.
 
-A calm, book-like reader for the Markdown files on your computer, for macOS and Windows.
-Markova works offline. It has no accounts, no analytics and no network code, and your files never leave your machine.
+[**Download**](https://github.com/Nikhil-Nagendra/markova/releases/latest) · [Install guide](docs/INSTALL.md) · [Build from source](#build-from-source)
 
-## Download
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/home-dark.png">
+  <img src="docs/img/home-light.png" alt="Markova home screen: open a file or a folder, beside a sample page set like a book" width="900">
+</picture>
 
-**[Get the latest release](https://github.com/Nikhil-Nagendra/markova/releases/latest)** for macOS (`.dmg`) or Windows (`.exe` or `.msi`), then follow the [install guide](docs/INSTALL.md).
+</div>
+
+## Install
+
+**macOS with [Homebrew](https://brew.sh)**
+
+```sh
+brew install --cask nikhil-nagendra/tap/markova
+```
+
+**macOS or Windows, by hand:** get the `.dmg`, `.exe` or `.msi` from the [latest release](https://github.com/Nikhil-Nagendra/markova/releases/latest).
+
+Markova is not signed by a verified publisher yet, so your computer warns you the first time, however you install it. The [install guide](docs/INSTALL.md) shows what to click.
+
+## Your library
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/library-dark.png">
+  <img src="docs/img/library-light.png" alt="Markova library: pinned and recent documents shown as cards with their first lines" width="900">
+</picture>
+
+</div>
 
 ## What it does
 
@@ -115,3 +143,7 @@ src-tauri/
 ## License
 
 [MIT](LICENSE) © 2026 Nikhil, except files under `src/vendor/react-bits/`, which keep their own license.
+
+---
+
+<div align="center">Made by <b>Nikhil</b></div>
