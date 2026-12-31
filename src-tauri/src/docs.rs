@@ -133,13 +133,21 @@ pub fn summarize(content: &str, fallback_title: &str) -> (String, String, u64) {
     let mut title = fm_title;
     let mut preview = String::new();
     let mut in_code = false;
+    let mut in_math = false;
     for line in body.lines() {
         let t = line.trim();
         if t.starts_with("```") || t.starts_with("~~~") {
             in_code = !in_code;
             continue;
         }
-        if in_code || t.is_empty() || t.starts_with('|') || t.starts_with("<") || t.starts_with("![") {
+        if !in_code && t.starts_with("$$") {
+            // `$$` on its own opens or closes a block; `$$x$$` is complete on one line.
+            if !(t.len() >= 4 && t.ends_with("$$")) {
+                in_math = !in_math;
+            }
+            continue;
+        }
+        if in_code || in_math || t.is_empty() || t.starts_with('|') || t.starts_with("<") || t.starts_with("![") {
             continue;
         }
         if t.starts_with('#') {
@@ -156,7 +164,16 @@ pub fn summarize(content: &str, fallback_title: &str) -> (String, String, u64) {
                 .or_else(|| rest.strip_prefix("[x] "))
                 .or_else(|| rest.strip_prefix("[X] "))
                 .unwrap_or(rest);
-            let clean = strip_inline(rest);
+            // A callout marker such as `[!NOTE]` is styling, not text.
+            let rest = match rest.strip_prefix("[!").and_then(|r| r.split_once(']')) {
+                Some((kind, after)) if kind.chars().all(|c| c.is_ascii_alphabetic()) => after.trim_start(),
+                _ => rest,
+            };
+            let mut plain = strip_math(rest);
+            if plain.matches("==").count() >= 2 {
+                plain = plain.replace("==", "");
+            }
+            let clean = strip_inline(&plain);
             if !clean.is_empty() {
                 if !preview.is_empty() {
                     preview.push(' ');
@@ -170,6 +187,37 @@ pub fn summarize(content: &str, fallback_title: &str) -> (String, String, u64) {
     }
     let words = body.split_whitespace().filter(|w| w.chars().any(|c| c.is_alphanumeric())).count() as u64;
     (title.unwrap_or_else(|| fallback_title.to_string()), preview, words)
+}
+
+/// Remove `$...$` delimiters. Plain contents such as `$n$` are kept; TeX that would
+/// read as noise is dropped. Prices like `$5 and $10` are left alone.
+fn strip_math(s: &str) -> String {
+    let chars: Vec<char> = s.chars().collect();
+    let mut out = String::with_capacity(s.len());
+    let mut i = 0;
+    while i < chars.len() {
+        let opens = chars[i] == '$'
+            && (i == 0 || chars[i - 1] != '\\')
+            && chars.get(i + 1).is_some_and(|c| !c.is_whitespace() && *c != '$');
+        let close = opens
+            .then(|| (i + 2..chars.len()).find(|&j| chars[j] == '$'))
+            .flatten()
+            .filter(|&j| !chars[j - 1].is_whitespace() && !chars.get(j + 1).is_some_and(char::is_ascii_digit));
+        match close {
+            Some(j) => {
+                let inner = &chars[i + 1..j];
+                if !inner.iter().any(|c| "\\^_{}".contains(*c)) {
+                    out.extend(inner);
+                }
+                i = j + 1;
+            }
+            None => {
+                out.push(chars[i]);
+                i += 1;
+            }
+        }
+    }
+    out
 }
 
 fn strip_inline(s: &str) -> String {
@@ -190,6 +238,14 @@ fn strip_inline(s: &str) -> String {
                     inner.push(n);
                 }
                 out.push_str(inner.rsplit('|').next().unwrap_or(&inner));
+            }
+            '[' if chars.peek() == Some(&'^') => {
+                // Footnote reference.
+                for n in chars.by_ref() {
+                    if n == ']' {
+                        break;
+                    }
+                }
             }
             '[' => {
                 // Keep link text, drop the target.
@@ -505,6 +561,13 @@ mod tests {
     fn summary_handles_tasks_and_wiki_links() {
         let (_, preview, _) = summarize("# T\n\n- [ ] Pack socks\n- [x] Done\n\nSee [[other note|the other]] and [[plain]].\n", "f");
         assert_eq!(preview, "Pack socks Done See the other and plain.");
+    }
+
+    #[test]
+    fn summary_drops_callout_math_and_footnote_markup() {
+        let md = "> [!NOTE]\n> Callout works.\n\n$$\n\\sum_i x_i\n$$\n\nMath $e^{i\\pi}+1=0$ for $n$ ==items==.[^1]\n\nCosts $5 and $10.\n";
+        let (_, preview, _) = summarize(md, "f");
+        assert_eq!(preview, "Callout works. Math  for n items. Costs $5 and $10.");
     }
 
     #[test]
